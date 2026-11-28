@@ -1,12 +1,14 @@
 import { useState, useEffect } from 'react';
-import ExampleSelector from './ExampleSelector';
+import TabIntro from './TabIntro';
+import CredentialsPrompt from './CredentialsPrompt';
 import LoadingSpinner from './LoadingSpinner';
 import ResultCard from './ResultCard';
 import JiraTicket from './JiraTicket';
+import ExportBar from './ExportBar';
 import { translatorExamples } from '../examples/translatorExamples';
-import { analyzeInput } from '../utils/api';
+import { analyzeInput, CredentialsError } from '../utils/api';
 
-export default function TranslatorTab({ prefill, onClearPrefill, onSendToTab }) {
+export default function TranslatorTab({ prefill, onClearPrefill, onSendToTab, onOpenSettings }) {
   const [input, setInput] = useState('');
 
   useEffect(() => {
@@ -18,6 +20,7 @@ export default function TranslatorTab({ prefill, onClearPrefill, onSendToTab }) 
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [credError, setCredError] = useState(null);
   const [cooldown, setCooldown] = useState(false);
 
   async function handleSubmit() {
@@ -25,6 +28,7 @@ export default function TranslatorTab({ prefill, onClearPrefill, onSendToTab }) 
 
     setLoading(true);
     setError(null);
+    setCredError(null);
     setResult(null);
     setCooldown(true);
 
@@ -32,7 +36,8 @@ export default function TranslatorTab({ prefill, onClearPrefill, onSendToTab }) 
       const data = await analyzeInput('translator', input);
       setResult(data);
     } catch (err) {
-      setError(err.message);
+      if (err instanceof CredentialsError) setCredError({ code: err.code, message: err.message });
+      else setError(err.message);
     } finally {
       setLoading(false);
       setTimeout(() => setCooldown(false), 5000);
@@ -42,7 +47,13 @@ export default function TranslatorTab({ prefill, onClearPrefill, onSendToTab }) 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8">
       <div className="mb-6">
-        <ExampleSelector examples={translatorExamples} onSelect={setInput} />
+        <TabIntro
+          title="Reg \u2192 Reqs Translator"
+          what="Paste a regulatory provision. Get the product impact in plain English, prioritised engineering requirements traced back to the article, and ready-to-file tickets with acceptance criteria."
+          youGet={['Product impact summary', 'Prioritised requirements', 'Jira-ready tickets', 'Downstream dependencies']}
+          examples={translatorExamples}
+          onSelect={setInput}
+        />
         <textarea
           value={input}
           onChange={(e) => setInput(e.target.value)}
@@ -61,6 +72,16 @@ export default function TranslatorTab({ prefill, onClearPrefill, onSendToTab }) 
 
       {loading && <LoadingSpinner message="Analyzing regulatory text..." />}
 
+      {credError && (
+        <div className="mb-4">
+          <CredentialsPrompt
+            code={credError.code}
+            message={credError.message}
+            onOpenSettings={onOpenSettings}
+          />
+        </div>
+      )}
+
       {error && (
         <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-4">
           <p className="text-sm text-red-700 font-medium">Analysis Error</p>
@@ -70,6 +91,7 @@ export default function TranslatorTab({ prefill, onClearPrefill, onSendToTab }) 
 
       {result && (
         <div>
+          <ExportBar mode='translator' result={result} />
           <ResultCard title="Product Impact Summary">
             <p className="text-sm font-medium text-gray-800 mb-3">{result.impactSummary?.headline}</p>
             <ul className="space-y-2 mb-4">
