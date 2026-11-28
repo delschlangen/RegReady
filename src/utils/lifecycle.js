@@ -53,3 +53,34 @@ function startOfDay(d) {
 function formatDate(d) {
   return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
 }
+
+/**
+ * How stale the curated dataset is.
+ *
+ * The data silently aged two and a half months once, during which the Radar
+ * kept presenting it with no hint that it was old. A compliance tool that goes
+ * quietly out of date is worse than one that admits it, so this drives a
+ * visible warning rather than living only in a comment.
+ */
+export function curatedFreshness(asOf, now = new Date()) {
+  const d = parseDate(asOf);
+  if (!d) return { level: 'unknown', days: null, label: 'Verification date unknown' };
+
+  const days = Math.floor((startOfDay(now).getTime() - d.getTime()) / DAY);
+
+  if (days <= 45) {
+    return { level: 'fresh', days, label: `Curated entries verified ${asOf}` };
+  }
+  if (days <= 120) {
+    return {
+      level: 'aging',
+      days,
+      label: `Curated entries last verified ${asOf} — ${days} days ago`,
+    };
+  }
+  return {
+    level: 'stale',
+    days,
+    label: `Curated entries last verified ${asOf}, ${days} days ago — AI law moves fast enough that some of this is likely out of date. Check the linked sources before relying on any card.`,
+  };
+}

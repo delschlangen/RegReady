@@ -4,7 +4,7 @@ import RadarFilters from './RadarFilters';
 import { stateRegulations, CURATED_AS_OF } from '../data/stateRegulations';
 import { euRegulations } from '../data/euRegulations';
 import { federalRegulations } from '../data/federalRegulations';
-import { lifecycle } from '../utils/lifecycle';
+import { lifecycle, curatedFreshness } from '../utils/lifecycle';
 import { authHeaders } from '../utils/credentials';
 
 const SKELETON_COUNT = 3;
@@ -188,6 +188,8 @@ export default function RadarTab({ onSendToTab, credMode }) {
 
   // Each source has its own freshness — a single render-time clock would imply
   // the curated entries were re-verified on page load, which they were not.
+  const freshness = curatedFreshness(CURATED_AS_OF);
+
   const federalFetchedLabel = federalFetchedAt
     ? federalFetchedAt.toLocaleString('en-US', {
         year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit',
@@ -202,8 +204,16 @@ export default function RadarTab({ onSendToTab, credMode }) {
           Curated AI regulatory milestones, plus the last 30 days of US federal activity
         </p>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2">
-          <span className="text-xs text-gray-400">
-            Curated entries verified {CURATED_AS_OF}
+          <span
+            className={`text-xs ${
+              freshness.level === 'stale'
+                ? 'text-[#d93025] font-medium'
+                : freshness.level === 'aging'
+                ? 'text-amber-700'
+                : 'text-gray-400'
+            }`}
+          >
+            {freshness.label}
           </span>
           <span className="text-xs text-gray-300">|</span>
           <span className="text-xs text-gray-400">

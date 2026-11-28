@@ -103,3 +103,20 @@ test('lifecycle day counts do not drift by timezone', () => {
   const phase = lifecycle({ status: 'Enacted', effectiveDate: '2026-09-18' }, now);
   assert.equal(phase.label, 'In 1 day');
 });
+
+// The dataset silently aged 72 days once, with the Radar presenting it as
+// current the whole time. A compliance tool that goes quietly out of date is
+// worse than one that says so.
+test('curated freshness escalates as the data ages', async () => {
+  const { curatedFreshness } = await import('../src/utils/lifecycle.js');
+  const now = new Date(2026, 10, 28); // 2026-11-28
+
+  assert.equal(curatedFreshness('2026-11-20', now).level, 'fresh');
+  assert.equal(curatedFreshness('2026-09-17', now).level, 'aging');
+  assert.equal(curatedFreshness('2026-03-01', now).level, 'stale');
+  assert.equal(curatedFreshness(null, now).level, 'unknown');
+
+  // A stale banner has to actually tell the reader not to rely on it.
+  assert.match(curatedFreshness('2026-03-01', now).label, /out of date/i);
+  assert.match(curatedFreshness('2026-03-01', now).label, /sources/i);
+});
