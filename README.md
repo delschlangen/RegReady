@@ -9,8 +9,13 @@
 [![CI](https://github.com/delschlangen/regready/actions/workflows/ci.yml/badge.svg)](https://github.com/delschlangen/regready/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Built with Claude](https://img.shields.io/badge/built%20with-Claude%20API-1a73e8)](https://www.anthropic.com/api)
+[![Cite this repo](https://img.shields.io/badge/Cite-CITATION.cff-success.svg)](CITATION.cff)
 
 </div>
+
+RegReady is an **AI regulatory compliance and risk-assessment platform** for AI product and engineering teams. It maps features and legal text against the **EU AI Act**, **NIST AI RMF**, **US state and federal AI law**, and **Google's Secure AI Framework (SAIF)**, turning regulatory complexity into engineering clarity so your team ships compliant AI products without deciphering 200-page statutes.
+
+**Keywords:** AI governance · RegTech · EU AI Act compliance · NIST AI RMF · AI risk assessment · responsible AI · regulatory intelligence · SAIF mapping.
 
 ---
 
@@ -187,4 +192,20 @@ largely automated — and that the hard part is not summarising the law, it's
 being honest about what is in force, what is contested, and what a framework
 genuinely does not cover.
 
-Built by Del Schlangen. MIT licensed.
+
+## Citation
+
+If you use RegReady in your research, product, or compliance workflow, please cite it. Citation metadata is provided in [`CITATION.cff`](CITATION.cff) (GitHub renders a **"Cite this repository"** button from it).
+
+```
+Schlangen, D. (2026). RegReady: AI-Powered Regulatory Risk & Compliance Tool
+for Product Teams [Computer software]. https://github.com/delschlangen/regready
+```
+
+ORCID: [0009-0005-5116-9564](https://orcid.org/0009-0005-5116-9564)
+
+## License
+
+RegReady is released under the **MIT License** — see the [LICENSE](LICENSE) file for the full text.
+
+Copyright (c) 2026 Del Schlangen.
