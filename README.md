@@ -9,6 +9,7 @@
 [![CI](https://github.com/delschlangen/regready/actions/workflows/ci.yml/badge.svg)](https://github.com/delschlangen/regready/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Built with Claude](https://img.shields.io/badge/built%20with-Claude%20API-1a73e8)](https://www.anthropic.com/api)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24618326.svg)](https://doi.org/10.5281/zenodo.24618326)
 [![Cite this repo](https://img.shields.io/badge/Cite-CITATION.cff-success.svg)](CITATION.cff)
 
 </div>
@@ -199,7 +200,7 @@ If you use RegReady in your research, product, or compliance workflow, please ci
 
 ```
 Schlangen, D. (2026). RegReady: AI-Powered Regulatory Risk & Compliance Tool
-for Product Teams [Computer software]. https://github.com/delschlangen/regready
+for Product Teams [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24618326
 ```
 
 ORCID: [0009-0005-5116-9564](https://orcid.org/0009-0005-5116-9564)
